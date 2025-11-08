@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CentraFocus Profit Percentage Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Splash screen */
+    .splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 100;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    .splash img {
+      width: 200px;
+      height: auto;
+      animation: zoomIn 2s ease forwards;
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Main calculator container */
+    .calculator-container {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      width: 60px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #0047ff;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 12px 0 5px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      outline: none;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    input::placeholder {
+      color: #888;
+    }
+
+    button {
+      background: #0047ff;
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0036cc;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash" id="splash">
+    <img src="assets/centrafocus.png" alt="CentraFocus Logo">
+  </div>
+
+  <!-- Calculator -->
+  <div class="calculator-container" id="calculator">
+    <img src="assets/centrafocus.png" alt="CentraFocus Logo" class="logo">
+    <h1>Profit Percentage Calculator</h1>
+
+    <label for="amount">Amount</label>
+    <input type="number" id="amount" placeholder="Enter Total Amount">
+
+    <label for="profit">Profit</label>
+    <input type="number" id="profit" placeholder="Enter Profit Value">
+
+    <button onclick="calculateProfit()">Calculate</button>
+
+    <div id="result"></div>
+  </div>
+
+  <footer>© 2025 CentraFocus</footer>
+
+  <script>
+    // Splash screen logic
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash");
+      const calculator = document.getElementById("calculator");
+
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        calculator.style.display = "block";
+      }, 2500); // splash lasts 2.5 seconds
+    });
+
+    // Calculator logic
+    function calculateProfit() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      const profit = parseFloat(document.getElementById("profit").value);
+      const result = document.getElementById("result");
+
+      if (isNaN(amount) || isNaN(profit) || amount === 0) {
+        result.textContent = "Please enter valid numbers!";
+        result.style.color = "red";
+        return;
+      }
+
+      const percentage = (profit / amount) * 100;
+      result.style.color = "#0047ff";
+      result.textContent = `Profit Percentage: ${percentage.toFixed(2)}%`;
+    }
+  </script>
+</body>
+</html>
+
